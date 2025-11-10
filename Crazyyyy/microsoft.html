@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Microsoft Campus Recruitment • GLA University</title>
+<style>
+  :root{
+    /* brand */
+    --ink:#0b1220;
+    --muted:#5b6b84;
+    --card:#0f1626;
+    --glass: rgba(255,255,255,.08);
+    --line: rgba(255,255,255,.12);
+    --ring:#8ec5ff;
+
+    /* microsoft-y gradient set */
+    --g1:#6aa7ff;   /* azure-ish */
+    --g2:#3cc3ff;   /* cyan */
+    --g3:#8a7bff;   /* indigo */
+    --g4:#b16bff;   /* magenta tint */
+
+    /* surfaces */
+    --bg:#070b14;
+    --bg-soft:#0b1220;
+  }
+
+  *{box-sizing:border-box} html,body{margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    color:#e9f2ff;
+    background:
+       radial-gradient(1200px 800px at 90% -10%, rgba(99,102,241,.18), transparent 60%),
+       radial-gradient(1200px 900px at -10% 10%, rgba(56,189,248,.16), transparent 55%),
+       linear-gradient(180deg, #0a0f1c 0%, #0b1220 65%, #0a0f1c 100%);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+
+  /* animated gradient blobs behind everything */
+  .blob, .blob2, .blob3{
+    position:fixed; inset:auto; z-index:-1; filter:blur(60px); opacity:.35; pointer-events:none;
+    width:48vmax; height:48vmax; border-radius:50%;
+    background:conic-gradient(from 0deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g1));
+    animation:spin 28s linear infinite;
+    mix-blend-mode:screen;
+  }
+  .blob{top:-15vmax; left:-8vmax; animation-duration:38s;}
+  .blob2{bottom:-18vmax; right:-14vmax; animation-direction:reverse;}
+  .blob3{top:30vh; left:55vw; width:36vmax; height:36vmax; animation-duration:50s; opacity:.25}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:saturate(130%) blur(10px);
+    background:linear-gradient(180deg, rgba(12,18,34,.8), rgba(12,18,34,.55));
+    border-bottom:1px solid var(--line);
+  }
+  
+  .wrap{max-width:1180px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:14px}
+  .logo{width:56px; height:56px; border-radius:14px; background:#fff; padding:6px; box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .brand{display:flex; flex-direction:column; gap:2px; min-width:0}
+  .title{
+    margin:0; font-weight:900; letter-spacing:.2px;
+    background:linear-gradient(90deg, #fff, #d9ecff 35%, #cfe2ff 60%, #ffffff);
+    -webkit-background-clip:text; background-clip:text; color:transparent; font-size:1.25rem;
+  }
+  .meta{margin:0; color:#b9c7de; font-size:.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  /* hero */
+  .hero{
+    max-width:1180px; margin:22px auto 10px; padding:0 16px;
+    display:grid; grid-template-columns:1.4fr .9fr; gap:18px;
+  }
+  @media (max-width:980px){ .hero{grid-template-columns:1fr} }
+  .heroCard{
+    position:relative; overflow:hidden;
+    border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border-radius:20px; padding:22px; box-shadow:0 30px 60px rgba(0,0,0,.35);
+  }
+  .hero h1{
+    margin:0 0 10px;
+    font-size:clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height:1.15; font-weight:900;
+    background:linear-gradient(90deg, var(--g1), var(--g2), var(--g3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{color:#c6d5f3; margin:6px 0 12px}
+  .cta{
+    display:flex; gap:10px; flex-wrap:wrap; margin-top:6px
+  }
+  .btn{
+    position:relative; display:inline-flex; align-items:center; gap:10px;
+    padding:10px 14px; border-radius:14px; font-weight:700; letter-spacing:.2px;
+    border:1px solid var(--line); color:#0b1220; text-decoration:none;
+    background:linear-gradient(135deg, var(--g2), var(--g3));
+    box-shadow:0 14px 30px rgba(58,140,255,.32);
+    transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 18px 42px rgba(58,140,255,.36)}
+  .btn.ghost{
+    background:transparent; color:#e9f2ff;
+    border:1px solid var(--ring); box-shadow:none;
+  }
+  .btn.ghost:hover{background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02))}
+
+  /* quick-nav pills */
+  .pills{
+    max-width:1180px; margin:14px auto 0; padding:0 16px 6px; display:flex; flex-wrap:wrap; gap:8px
+  }
+  .pill{
+    --b:1px;
+    color:#dbe9ff; font-size:.9rem;
+    padding:8px 12px; border-radius:999px; position:relative; text-decoration:none;
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:var(--b) solid var(--line);
+  }
+  .pill:before{
+    content:""; position:absolute; inset:-2px; z-index:-1; border-radius:inherit;
+    background:conic-gradient(from 0deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g1));
+    filter:blur(8px); opacity:.35;
+  }
+  .pill:hover{border-color:var(--ring)}
+
+  /* sections */
+  main{max-width:1180px; margin:18px auto 80px; padding:0 16px}
+  .section{margin-top:20px}
+  .heading{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 14px; border-radius:14px;
+    background:linear-gradient(135deg, rgba(116,189,255,.18), rgba(168,154,255,.14));
+    border:1px solid var(--line); box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+  }
+  .heading h2{margin:0; font-size:1.05rem; letter-spacing:.2px}
+  .chip{width:14px; height:14px; border-radius:5px;
+    background:linear-gradient(135deg, var(--g2), var(--g3)); box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+  .card{
+    margin-top:12px; padding:18px; border-radius:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid var(--line); box-shadow:0 24px 60px rgba(0,0,0,.35);
+  }
+  p, li{color:#cedaf6}
+  ul{margin:8px 0 8px 20px}
+
+  /* tables */
+  table{width:100%; border-collapse:collapse; margin-top:8px; font-size:.96rem}
+  th, td{padding:10px 12px; border:1px solid rgba(255,255,255,.08)}
+  th{
+    background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+    color:#f1f6ff;
+  }
+  tr:hover td{background:rgba(255,255,255,.03)}
+
+  /* two-column grids */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:900px){.grid2{grid-template-columns:1fr}}
+
+  /* timeline badges */
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 10px; border-radius:999px;
+    background:linear-gradient(135deg, rgba(106,167,255,.18), rgba(140,107,255,.18));
+    border:1px solid var(--line);
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(10px); transition:opacity .45s ease, transform .45s ease}
+  .reveal.show{opacity:1; transform:none}
+
+  /* back to top */
+  .toTop{
+    position:fixed; right:18px; bottom:18px; z-index:60;
+    border-radius:14px; padding:10px 12px; cursor:pointer;
+    color:#0b1220; font-weight:800; letter-spacing:.2px;
+    background:linear-gradient(135deg, var(--g2), var(--g3));
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 12px 30px rgba(82,152,255,.35);
+    transform:translateY(120%); transition:transform .2s ease;
+  }
+  .toTop.show{transform:translateY(0)}
+</style>
+</head>
+<body>
+
+  <!-- animated gradient blobs -->
+  <div class="blob"></div><div class="blob2"></div><div class="blob3"></div>
+
+  <!-- header -->
+  <header>
+  <div class="wrap">
+      <!-- ✅ Add your logo image here -->
+      <img
+        class="logo"
+        src="ChatGPT Image Nov 10, 2025, 01_03_20 PM.png"
+        alt="MICROSPARK"
+        width="56"
+        height="56"
+      />
+
+      <div class="brand">
+        <h1 class="title">Microsoft Campus Recruitment • GLA University</h1>
+        <p class="meta">Dept. of CSE • Event Coordinator: Nishant & Team • 11 Nov 2025 • Greater Noida Campus</p>
+      </div>
+  </div>
+</header>
+
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="heroCard">
+      <h1>Be interview-ready with a real Microsoft-style recruitment simulation.</h1>
+      <p>All stages in one place — Online Assessment, Technical GD, HR, and more. Clear criteria, timeline, roles, and student instructions.</p>
+      <div class="cta">
+        <a class="btn" href="#evaluation">View Evaluation</a>
+        <a class="btn ghost" href="#roles">Explore Roles</a>
+        <a class="btn ghost" href="#timeline">See Timeline</a>
+      </div>
+    </div>
+    <div class="heroCard" style="display:grid;place-items:center;min-height:180px;">
+      <!-- simple animated windows-ish spark -->
+      <svg width="180" height="180" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="var(--g2)"/>
+            <stop offset="1" stop-color="var(--g3)"/>
+          </linearGradient>
+        </defs>
+        <rect x="10" y="10" width="40" height="40" rx="6" fill="url(#g)">
+          <animate attributeName="x" values="10;12;10" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="10;12;10" dur="4s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="70" y="10" width="40" height="40" rx="6" fill="url(#g)">
+          <animate attributeName="x" values="70;68;70" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="10;12;10" dur="4s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="10" y="70" width="40" height="40" rx="6" fill="url(#g)">
+          <animate attributeName="x" values="10;12;10" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="70;68;70" dur="4s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="70" y="70" width="40" height="40" rx="6" fill="url(#g)">
+          <animate attributeName="x" values="70;68;70" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="70;68;70" dur="4s" repeatCount="indefinite"/>
+        </rect>
+      </svg>
+      <p style="margin:8px 0 0;color:#c9d9f8;font-size:.92rem">Clean UI • Smooth Motion • Gradient Accents</p>
+    </div>
+  </section>
+
+  <!-- quick nav pills -->
+  <nav class="pills" aria-label="Quick navigation">
+    <a class="pill" href="#intro">Intro</a>
+    <a class="pill" href="#why">Why Microsoft</a>
+    <a class="pill" href="#roles">Roles</a>
+    <a class="pill" href="#process">Process</a>
+    <a class="pill" href="#eligibility">Eligibility</a>
+    <a class="pill" href="#rounds">Rounds</a>
+    <a class="pill" href="#benefits">Benefits</a>
+    <a class="pill" href="#flow">Flow</a>
+    <a class="pill" href="#teams">Teams</a>
+    <a class="pill" href="#requirements">Requirements</a>
+    <a class="pill" href="#instructions">Instructions</a>
+    <a class="pill" href="#rubric">GD Rubric</a>
+    <a class="pill" href="#evaluation">Evaluation</a>
+    <a class="pill" href="#timeline">Timeline</a>
+    <a class="pill" href="#references">References</a>
+  </nav>
+
+  <!-- content -->
+  <main>
+    <!-- 1 -->
+    <section id="intro" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>1. Introduction</h2></div>
+      <div class="card">
+        <p>As part of our placement preparation and industry interaction initiative, a simulated recruitment drive was organized for Microsoft. The objective of this activity was to help students understand the real-world hiring process of a top multinational company while enhancing their technical, analytical, and interpersonal skills.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section id="why" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>2. Why Microsoft?</h2></div>
+      <div class="card">
+        <p>As aspiring engineers, working with Microsoft is a dream for many. The company represents the perfect blend of innovation, technology, and global impact. Microsoft’s culture of continuous learning, diversity, and collaboration inspires students to become skilled problem-solvers and creators of meaningful solutions.</p>
+        <p>Microsoft’s focus on cutting-edge domains such as Artificial Intelligence, Cloud Computing (Azure), Data Science, and Software Engineering aligns perfectly with the academic background and interests of B.Tech students.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section id="roles" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>3. Job Roles for B.Tech Freshers</h2></div>
+      <div class="card">
+        <table>
+          <tr><th>Job Role</th><th>Work Description</th><th>Required Skills</th></tr>
+        <tr><td>Software Engineer (SDE)</td><td>Design, develop, and test software applications.</td><td>C++, Java, Python, Data Structures, Algorithms</td></tr>
+        <tr><td>Cloud Engineer (Azure)</td><td>Build and manage solutions on Microsoft Azure Cloud.</td><td>Cloud Computing, Networking, Scripting</td></tr>
+        <tr><td>Data Scientist / AI Engineer</td><td>Use data and AI models to solve business challenges.</td><td>Python, Machine Learning, SQL, Data Visualization</td></tr>
+        <tr><td>Security Engineer</td><td>Protect systems and data from cyber threats.</td><td>Networking, Security Tools, Ethical Hacking Basics</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section id="process" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>4. Microsoft Hiring Process</h2></div>
+      <div class="card">
+        <ul>
+          <li>Online Registration / Application Submission</li>
+          <li>Resume Screening</li>
+          <li>Online Assessment (Aptitude + Technical)</li>
+          <li>Group Discussion (Technical-based)</li>
+          <li>HR Interview</li>
+          <li>Final Selection & Offer Letter</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="eligibility" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>5. Eligibility Criteria</h2></div>
+      <div class="card">
+        <ul>
+          <li>No active backlogs at the time of selection.</li>
+          <li>Open to all B.Tech (CSE/IT) students meeting academic requirements.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section id="rounds" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>6. Round Details</h2></div>
+      <div class="card">
+        <table>
+          <tr><th>Section</th><th>No. of Questions</th><th>Time (Minutes)</th><th>Type</th></tr>
+          <tr><td>Quantitative Aptitude</td><td>10</td><td>15</td><td>MCQ</td></tr>
+          <tr><td>Logical Reasoning</td><td>10</td><td>15</td><td>MCQ</td></tr>
+          <tr><td>Verbal Ability</td><td>20</td><td>10</td><td>MCQ</td></tr>
+          <tr><td>Technical (C, Java, DSA)</td><td>5</td><td>10</td><td>MCQ</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="benefits" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>7. Benefits of Working at Microsoft</h2></div>
+      <div class="card">
+        <ul>
+          <li><strong>Global Exposure:</strong> Collaborate with professionals worldwide on products used by millions (Windows, Office, Azure).</li>
+          <li><strong>Learning & Growth:</strong> Access to training, mentorship, and certification programs.</li>
+          <li><strong>Inclusive Culture:</strong> Promotes teamwork, diversity, and work-life balance.</li>
+          <li><strong>High Salary & Perks:</strong> Competitive pay, bonuses, stock options, insurance, flexible hours, and WFH options.</li>
+          <li><strong>Career Development:</strong> Performance-based promotions and internal mobility across projects.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section id="flow" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>8. Flow Chart of the Recruitment Process</h2></div>
+      <div class="card" style="text-align:center; font-family:ui-monospace,Menlo,Consolas,monospace;">
+        <div>Proposal Mail</div><div>↓</div>
+        <div>Google Form (Student Registration)</div><div>↓</div>
+        <div>Selection Mail</div><div>↓</div>
+        <div>Aptitude Round</div><div>↓</div>
+        <div>Mail – Qualified for Aptitude</div><div>↓</div>
+        <div>Group Discussion (Technical)</div><div>↓</div>
+        <div>Mail – Qualified for HR Round</div><div>↓</div>
+        <div>HR Round</div><div>↓</div>
+        <div>Offer Letter</div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section id="teams" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>9. Roles & Responsibilities</h2></div>
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Student Committee</h3>
+          <table>
+            <tr><th>Task</th><th>Responsible Person</th></tr>
+            <tr><td>Proposal</td><td>Nishant Gangwar</td></tr>
+            <tr><td>Google Form</td><td>Krishna Gupta</td></tr>
+            <tr><td>E-mail Coordination</td><td>Diwakar Garg</td></tr>
+            <tr><td>Question Setting</td><td>Yashansh Srivastava</td></tr>
+            <tr><td>Offer Letter</td><td>Harshit Arora</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Faculty Committee</h3>
+          <table>
+            <tr><th>Round</th><th>Faculty Members</th></tr>
+            <tr><td>Technical Interview</td><td>Deepak Sir</td></tr>
+            <tr><td>HR Round</td><td>Amod Solanki Sir</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="requirements" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>10. Examination Requirements</h2></div>
+      <div class="card">
+        <table>
+          <tr><th>Material</th><th>Quantity</th></tr>
+          <tr><td>Aptitude Answer Sheets</td><td>52</td></tr>
+          <tr><td>Rough Work Sheets</td><td>52</td></tr>
+          <tr><td>Evaluation Sheets</td><td>6</td></tr>
+          <tr><td>Seating Arrangement Sheet</td><td>1</td></tr>
+          <tr><td>Attendance Sheets</td><td>3</td></tr>
+          <tr><td>Student Gmail IDs</td><td>All participants</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section id="instructions" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>11. Student Instructions</h2></div>
+      <div class="card">
+        <ul>
+          <li>Reach 15 minutes before the test.</li>
+          <li>Carry College ID Cards.</li>
+          <li>Maintain discipline and silence throughout.</li>
+          <li>Ensure no electronic devices are carried inside.</li>
+          <li>Follow seating arrangements as per roll numbers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section id="rubric" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>12. Rubric for Group Discussion</h2></div>
+      <div class="card">
+        <table>
+          <tr><th>Marks Range</th><th>Grade</th></tr>
+          <tr><td>&lt; 5</td><td>★</td></tr>
+          <tr><td>5 – 7</td><td>★★</td></tr>
+          <tr><td>8 – 10</td><td>★★★</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section id="evaluation" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>13. Evaluation Criteria (100 Marks)</h2></div>
+      <div class="card">
+        <table>
+          <tr><th>Stage</th><th>Criteria</th><th>Max Marks</th></tr>
+          <tr><td>Resume Evaluation</td><td>Relevance, Presentation, Achievements</td><td>5</td></tr>
+          <tr><td>Online Assessment</td><td>Accuracy, Logical Thinking, Technical Understanding</td><td>45</td></tr>
+          <tr><td>Group Discussion (Technical)</td><td>Communication, Logic, Teamwork, Time Management</td><td>10</td></tr>
+          <tr><td>HR Interview</td><td>Knowledge, Confidence, Personality</td><td>40</td></tr>
+          <tr><th>Total</th><th></th><th>100</th></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section id="timeline" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>14. Event Timeline</h2></div>
+      <div class="card">
+        <table>
+          <tr><th>Round</th><th>Room No.</th><th>Time</th><th>Coordinators</th></tr>
+          <tr><td>Aptitude Test</td><td>209</td><td>2:00 – 2:50 PM</td><td>Yashansh, Harshit, Krishna</td></tr>
+          <tr><td>Break</td><td>—</td><td>2:50 – 3:20 PM</td><td>—</td></tr>
+          <tr><td>G.D. (Technical)</td><td>5th Floor</td><td>3:20 – 4:20 PM</td><td>Nishant, Diwakar</td></tr>
+          <tr><td>HR Round</td><td>5th Floor</td><td>4:20 – 5:00 PM</td><td>Krishna, Harshit</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section id="references" class="section reveal">
+      <div class="heading"><span class="chip"></span><h2>15. References</h2></div>
+      <div class="card">
+        <ul>
+          <li><a href="https://www.prepinsta.com/microsoft-interview-experience/" target="_blank" rel="noreferrer">PrepInsta: Microsoft Interview Experience</a></li>
+          <li><a href="https://careers.microsoft.com/" target="_blank" rel="noreferrer">Microsoft Careers: Official Portal</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <button class="toTop" id="toTop" aria-label="Back to top">↑ Top</button>
+
+<script>
+  // scroll reveal
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') })
+  }, {threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  // back to top
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', ()=>{
+    (window.scrollY>600) ? toTop.classList.add('show') : toTop.classList.remove('show');
+  });
+  toTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+  // subtle parallax of blobs on mouse move
+  const move = (e)=>{
+    const x = (e.clientX / window.innerWidth - .5) * 20;
+    const y = (e.clientY / window.innerHeight - .5) * 20;
+    document.querySelectorAll('.blob,.blob2,.blob3').forEach((b,i)=>{
+      b.style.transform = `translate(${x*(i+1)}px, ${y*(i+1)}px)`;
+    });
+  };
+  window.addEventListener('mousemove', move);
+</script>
+</body>
+</html>
